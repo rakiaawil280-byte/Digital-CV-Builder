@@ -1,0 +1,6 @@
+flask>=3.0.0,<4
+supabase>=2.10.0,<2.20
+requests>=2.31.0
+reportlab>=4.0.2
+gunicorn>=21.2.0
+python-dotenv>=1.0.0

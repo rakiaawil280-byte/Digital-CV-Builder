@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+  <div class="text-center mb-12">
+    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-purple-700 text-xs font-semibold mb-5">
+      <span class="w-2 h-2 rounded-full bg-gradient-primary"></span> Templates
+    </span>
+    <h1 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 mb-3" data-i18n="tpl.title">Choose Your CV Template</h1>
+    <p class="text-slate-500 max-w-xl mx-auto" data-i18n="tpl.subtitle">Three beautiful templates — pick the one that fits you best.</p>
+  </div>
+
+  <div class="grid lg:grid-cols-3 gap-8">
+
+    <!-- Modern -->
+    <div class="card card-hover overflow-hidden flex flex-col fade-up">
+      <div class="p-4 bg-gradient-to-br from-purple-50 to-pink-50 border-b border-purple-100">
+        <div class="cv-sheet tpl-modern mx-auto max-w-[280px] rounded-md shadow-lg">
+          <div class="cv-sidebar">
+            <div><div class="sb-name">Aamina Abdi</div><div class="sb-title">Software Engineer</div></div>
+            <div class="sb-divider"></div>
+            <div><div class="sb-h">Contact</div><div class="sb-text">+252 61 234 567<br>aamina@mail.com</div></div>
+            <div><div class="sb-h">Skills</div><div class="sb-skill">Python</div><div class="sb-skill">React</div></div>
+          </div>
+          <div class="cv-main">
+            <div><div class="main-section-title">About</div><div class="entry-desc">I build modern web applications.</div></div>
+            <div><div class="main-section-title">Experience</div><div class="entry-title">Developer</div><div class="entry-desc">Building products users love.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="p-6 flex flex-col gap-4 flex-1">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-lg font-bold text-navy-900" data-i18n="tpl.modern.t">Modern</h2>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-100 text-purple-700">Popular</span>
+        </div>
+        <p class="text-sm text-slate-500 leading-relaxed flex-1" data-i18n="tpl.modern.d">A contemporary layout with a colorful sidebar — great for tech roles.</p>
+        <button type="button" class="btn btn-primary w-full" data-use="modern" data-i18n="tpl.use">Use this template</button>
+      </div>
+    </div>
+
+    <!-- Professional -->
+    <div class="card card-hover overflow-hidden flex flex-col fade-up delay-1">
+      <div class="p-4 bg-gradient-to-br from-teal-50 to-blue-50 border-b border-teal-100">
+        <div class="cv-sheet tpl-professional mx-auto max-w-[280px] rounded-md shadow-lg">
+          <div class="cv-header">
+            <div class="hd-name">Aamina Abdi</div>
+            <div class="hd-title">Software Engineer</div>
+            <div class="hd-contact"><span>+252 61 234 567</span><span>aamina@mail.com</span></div>
+          </div>
+          <div class="cv-main">
+            <div><div class="main-section-title">Summary</div><div class="entry-desc">Detail-oriented engineer with a passion for clean code.</div></div>
+            <div><div class="main-section-title">Experience</div><div class="entry-title">Developer · TechHub</div><div class="entry-desc">Led front-end team on several products.</div></div>
+            <div><div class="main-section-title">Education</div><div class="entry-title">B.Sc. Computer Science</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="p-6 flex flex-col gap-4 flex-1">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-lg font-bold text-navy-900" data-i18n="tpl.professional.t">Professional</h2>
+        </div>
+        <p class="text-sm text-slate-500 leading-relaxed flex-1" data-i18n="tpl.professional.d">A clean, formal layout — perfect for corporate positions.</p>
+        <button type="button" class="btn btn-teal w-full" data-use="professional" data-i18n="tpl.use">Use this template</button>
+      </div>
+    </div>
+
+    <!-- Creative -->
+    <div class="card card-hover overflow-hidden flex flex-col fade-up delay-2">
+      <div class="p-4 bg-gradient-to-br from-orange-50 to-pink-50 border-b border-orange-100">
+        <div class="cv-sheet tpl-creative mx-auto max-w-[280px] rounded-md shadow-lg">
+          <div class="cv-header">
+            <div class="hd-name">Aamina Abdi</div>
+            <div class="hd-title">UI/UX Designer</div>
+            <div class="hd-contact"><span>+252 61 234 567</span><span>aamina@mail.com</span></div>
+          </div>
+          <div class="cv-main">
+            <div><div class="main-section-title">About Me</div><div class="entry-desc">Creative designer who loves bold interfaces.</div></div>
+            <div><div class="main-section-title">Skills</div><div class="skills-wrap"><span class="skill-tag">Figma</span><span class="skill-tag">Branding</span><span class="skill-tag">Motion</span></div></div>
+            <div><div class="main-section-title">Projects</div><div class="entry-title">App Redesign</div><div class="entry-desc">Redesigned a fintech app end-to-end.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="p-6 flex flex-col gap-4 flex-1">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-lg font-bold text-navy-900" data-i18n="tpl.creative.t">Creative</h2>
+        </div>
+        <p class="text-sm text-slate-500 leading-relaxed flex-1" data-i18n="tpl.creative.d">A bold, colorful design — ideal for design and creative roles.</p>
+        <button type="button" class="btn btn-secondary w-full" data-use="creative" data-i18n="tpl.use">Use this template</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/templates.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="min-h-[80vh] flex items-center justify-center px-4 py-14">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8 fade-up">
+      <span class="inline-flex w-14 h-14 rounded-2xl bg-gradient-primary items-center justify-center shadow-xl shadow-purple-500/30 mb-4">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      </span>
+      <h1 class="font-display text-2xl font-bold text-navy-900" data-i18n="auth.register.title">Create Account</h1>
+      <p class="text-slate-500 mt-1 text-sm" data-i18n="auth.register.subtitle">Create a free account to start building your CV.</p>
+    </div>
+
+    <div class="card p-8 fade-up delay-1">
+      <form id="auth-form" method="post" data-auth-form="register" class="space-y-4">
+        <div>
+          <label class="field-label" for="full_name" data-i18n="auth.fullName">Full Name</label>
+          <input type="text" id="full_name" name="full_name" class="input" required>
+        </div>
+        <div>
+          <label class="field-label" for="email" data-i18n="auth.email">Email</label>
+          <input type="email" id="email" name="email" class="input" inputmode="email" required>
+        </div>
+        <div>
+          <label class="field-label" for="password" data-i18n="auth.password">Password</label>
+          <input type="password" id="password" name="password" class="input" minlength="6" required>
+        </div>
+        <div>
+          <label class="field-label" for="confirm" data-i18n="auth.confirm">Confirm Password</label>
+          <input type="password" id="confirm" name="confirm" class="input" minlength="6" required>
+        </div>
+        <div id="auth-msg" class="hidden text-sm text-red-600 font-medium border border-red-200 bg-red-50 rounded-lg px-3 py-2"></div>
+        <button type="submit" id="auth-btn" class="btn btn-primary w-full py-3 text-sm" data-i18n="auth.register.btn">Register</button>
+        <p class="text-xs text-slate-400 text-center" data-i18n="auth.terms">By registering you agree to our terms of service.</p>
+      </form>
+
+      <p class="text-center text-sm text-slate-500 mt-6">
+        <span data-i18n="auth.toLogin">Already have an account?</span>
+        <a href="{{ url_for('login') }}" class="text-purple-600 font-semibold hover:underline" data-i18n="auth.toLoginLink">Log in</a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

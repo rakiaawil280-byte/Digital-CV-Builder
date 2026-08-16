@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+
+  <!-- Welcome -->
+  <div class="card overflow-hidden bg-gradient-primary !border-0 text-white p-8 sm:p-10 relative fade-up">
+    <div class="absolute -right-10 -top-12 w-48 h-48 rounded-full bg-white/10"></div>
+    <div class="absolute right-24 -bottom-16 w-40 h-40 rounded-full bg-white/10"></div>
+    <div class="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+      <div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold mb-2">
+          <span data-i18n="dash.welcome">Welcome</span>
+        </h1>
+        <p class="text-white/85 text-sm" id="dash-sub" data-i18n="dash.subtitle">Ready to create a new CV today?</p>
+      </div>
+      <button type="button" id="create-cv-btn" class="btn bg-white text-navy-900 hover:bg-white/95 shadow-xl self-start sm:self-auto">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span data-i18n="dash.new">Create New CV</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-3 gap-4 sm:gap-6 mt-8 fade-up delay-1">
+    <div class="card p-5 sm:p-6 text-center">
+      <div class="w-10 h-10 mx-auto rounded-xl bg-gradient-teal text-white flex items-center justify-center mb-3">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <div id="stat-total" class="font-display text-2xl font-bold text-navy-900">0</div>
+      <div class="text-xs text-slate-500 mt-1 font-medium" data-i18n="dash.stats.total">CVs</div>
+    </div>
+    <div class="card p-5 sm:p-6 text-center">
+      <div class="w-10 h-10 mx-auto rounded-xl bg-gradient-primary text-white flex items-center justify-center mb-3">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <div id="stat-avg" class="font-display text-2xl font-bold text-navy-900">0%</div>
+      <div class="text-xs text-slate-500 mt-1 font-medium" data-i18n="dash.stats.avg">Average Completion</div>
+    </div>
+    <div class="card p-5 sm:p-6 text-center">
+      <div class="w-10 h-10 mx-auto rounded-xl bg-gradient-sunset text-white flex items-center justify-center mb-3">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div id="stat-last" class="font-display text-sm sm:text-lg font-bold text-navy-900 truncate">—</div>
+      <div class="text-xs text-slate-500 mt-1 font-medium" data-i18n="dash.stats.last">Last Updated</div>
+    </div>
+  </div>
+
+  <!-- CV list -->
+  <div class="mt-12 fade-up delay-2">
+    <h2 class="font-display text-xl font-bold text-navy-900 mb-5 flex items-center gap-2">
+      <span class="w-8 h-8 rounded-lg bg-gradient-primary text-white flex items-center justify-center">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </span>
+      <span data-i18n="dash.mycv">My CVs</span>
+    </h2>
+    <div id="cv-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

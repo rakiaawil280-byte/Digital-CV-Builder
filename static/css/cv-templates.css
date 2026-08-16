@@ -1,0 +1,413 @@
+/* CV preview sheet styles — used by the live builder preview and the
+   standalone preview page. A polished, professional A4-style layout.
+   Three templates: modern (sidebar), professional (header band), creative
+   (colorful header). Palette mirrors the PDF generator. */
+
+.cv-sheet {
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  background: #ffffff;
+  overflow: hidden;
+  position: relative;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  line-height: 1.4;
+}
+.cv-sheet * {
+  box-sizing: border-box;
+}
+
+.cv-empty {
+  margin: auto;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 11px;
+  padding: 0 24px;
+  line-height: 1.6;
+}
+
+/* ============================================ shared structure */
+.cv-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.cv-section {
+  margin-bottom: 15px;
+}
+.cv-section:last-child {
+  margin-bottom: 0;
+}
+.main-section-title {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #0f1e3f;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.main-section-title::after {
+  content: "";
+  height: 2px;
+  flex: 1;
+  background: #e2e8f0;
+}
+.section-body > .entry:last-child {
+  margin-bottom: 0;
+}
+.entry {
+  margin-bottom: 12px;
+}
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.entry-info {
+  min-width: 0;
+}
+.entry-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0f1e3f;
+  line-height: 1.35;
+}
+.entry-sub {
+  font-size: 9px;
+  color: #0d9488;
+  font-weight: 600;
+  margin-top: 1px;
+  line-height: 1.45;
+}
+.entry-date {
+  font-size: 8px;
+  color: #64748b;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.entry-desc {
+  font-size: 8.6px;
+  color: #475569;
+  line-height: 1.6;
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+/* Professional bullet points (one bullet per line of the source text). */
+.cv-bullets {
+  margin-top: 4px;
+}
+.cv-bullet {
+  font-size: 8.6px;
+  color: #475569;
+  line-height: 1.55;
+  padding-left: 11px;
+  position: relative;
+  margin-top: 2px;
+}
+.cv-bullet::before {
+  content: "•";
+  position: absolute;
+  left: 1px;
+  color: #0d9488;
+  font-weight: 700;
+}
+.mini-label {
+  font-size: 7.8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #0f766e;
+  margin-top: 7px;
+  margin-bottom: 2px;
+}
+.entry-sub-extra {
+  color: #64748b;
+  font-weight: 500;
+  font-size: 8.4px;
+}
+.about-text {
+  font-size: 8.6px;
+  color: #334155;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.proj-link {
+  font-size: 8px;
+  color: #64748b;
+  font-style: italic;
+  margin-top: 1px;
+}
+.skills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.skill-tag {
+  font-size: 7.6px;
+  background: #eef2ff;
+  color: #4338ca;
+  border: 1px solid #e0e7ff;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ============================================ MODERN */
+.cv-sheet.tpl-modern {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+}
+.tpl-modern .cv-sidebar {
+  background: linear-gradient(180deg, #0f1e3f 0%, #1e3a8a 100%);
+  color: #e2e8f0;
+  padding: 26px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+}
+.tpl-modern .sb-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  font-family: "Poppins", "Inter", sans-serif;
+}
+.tpl-modern .sb-title {
+  font-size: 9.5px;
+  color: #7dd3fc;
+  font-weight: 600;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.tpl-modern .sb-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.tpl-modern .sb-h {
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #c4b5fd;
+  font-weight: 800;
+  margin-bottom: 7px;
+}
+.tpl-modern .sb-text {
+  font-size: 8.5px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  word-break: break-word;
+}
+.tpl-modern .sb-text + .sb-text {
+  margin-top: 3px;
+}
+.tpl-modern .sb-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 7px;
+}
+.tpl-modern .sb-contact-row + .sb-contact-row {
+  margin-top: 5px;
+}
+.tpl-modern .sb-contact {
+  font-size: 8.5px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tpl-modern .sb-contact b {
+  color: #c4b5fd;
+  font-weight: 600;
+}
+.tpl-modern .sb-sep {
+  color: #c4b5fd;
+  font-size: 8.5px;
+  line-height: 1.6;
+}
+.tpl-modern .sb-skill {
+  font-size: 8.6px;
+  line-height: 1.95;
+  color: #ffffff;
+}
+.tpl-modern .sb-skill::before {
+  content: "• ";
+  color: #c4b5fd;
+}
+.tpl-modern .cv-main {
+  padding: 26px 22px 20px;
+  overflow: hidden;
+}
+.tpl-modern .main-section-title::after {
+  background: linear-gradient(90deg, #7c3aed, #ec4899);
+}
+.tpl-modern .entry-sub {
+  color: #6d28d9;
+}
+.tpl-modern .skill-tag {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #5b21b6;
+}
+
+/* ============================================ PROFESSIONAL */
+.tpl-professional .cv-header {
+  background: linear-gradient(135deg, #14264b, #1e3a8a);
+  color: #ffffff;
+  padding: 26px 30px 22px;
+  border-bottom: 4px solid #14b8a6;
+}
+.tpl-professional .hd-name {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  font-family: "Poppins", "Inter", sans-serif;
+  line-height: 1.15;
+}
+.tpl-professional .hd-title {
+  font-size: 12px;
+  color: #7dd3fc;
+  font-weight: 600;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.tpl-professional .hd-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 9px;
+  color: #e2e8f0;
+  margin-top: 12px;
+}
+.tpl-professional .hd-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  min-width: 0;
+}
+.tpl-professional .hd-contact-row span {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tpl-professional .hd-contact-row b {
+  color: #7dd3fc;
+  font-weight: 600;
+}
+.tpl-professional .hd-sep {
+  color: #7dd3fc;
+}
+.tpl-professional .cv-main {
+  padding: 22px 30px 18px;
+  overflow: hidden;
+}
+.tpl-professional .main-section-title::after {
+  background: #14b8a6;
+}
+
+/* ============================================ CREATIVE */
+.tpl-creative .cv-header {
+  background: linear-gradient(120deg, #1f1440 0%, #5b21b6 100%);
+  color: #ffffff;
+  padding: 28px 30px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.tpl-creative .cv-header::before,
+.tpl-creative .cv-header::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+}
+.tpl-creative .cv-header::before {
+  width: 78px;
+  height: 78px;
+  background: rgba(249, 115, 22, 0.55);
+  top: -30px;
+  right: -16px;
+}
+.tpl-creative .cv-header::after {
+  width: 42px;
+  height: 42px;
+  background: rgba(236, 72, 153, 0.55);
+  bottom: -16px;
+  right: 46px;
+}
+.tpl-creative .hd-name {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  font-family: "Poppins", "Inter", sans-serif;
+  line-height: 1.15;
+  position: relative;
+  z-index: 1;
+}
+.tpl-creative .hd-title {
+  font-size: 12px;
+  color: #fdba74;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+  position: relative;
+  z-index: 1;
+}
+.tpl-creative .hd-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 9px;
+  color: #e2e8f0;
+  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+}
+.tpl-creative .hd-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  min-width: 0;
+}
+.tpl-creative .hd-contact-row span {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tpl-creative .hd-contact-row b {
+  color: #fdba74;
+  font-weight: 600;
+}
+.tpl-creative .hd-sep {
+  color: #fdba74;
+}
+.tpl-creative .cv-main {
+  padding: 22px 30px 18px;
+  overflow: hidden;
+}
+.tpl-creative .main-section-title::after {
+  background: #f97316;
+}
+.tpl-creative .entry-title {
+  color: #6d28d9;
+}
+.tpl-creative .entry-sub {
+  color: #c2410c;
+}
+.tpl-creative .skill-tag {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fed7aa;
+}
